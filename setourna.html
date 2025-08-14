@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tournament Select</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #00FFF7;
+  padding: 10px 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 90px;
+  margin-right: 10px;
+  border-radius: 50%;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: black;
+  font-size: 18px;
+  position: relative;
+  padding-bottom: 5px;
+}
+.nav-link:hover{
+    color:dodgerblue;
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color:dodgerblue;
+}
+
+.login-button {
+  background-color:#00FFF7;
+  border: 1px solid black;
+  padding: 5px 10px;
+  cursor: pointer;
+  width: 100px;
+  font-size: 20px;
+  font-weight: bold;
+}
+.login-button:hover{
+    background-color:dodgerblue;
+
+    color:  #F4F5F7;
+}
+.container{
+    display: flex;
+  gap: 100px;
+  margin-top: 50px;
+}
+.card{
+    width: 400px;
+    height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+align-items: center;
+}
+
+    @keyframes blurIn {
+  0% {
+    filter: blur(10px);
+    opacity: 0;
+  }
+  100% {
+    filter: blur(20pxpx);
+    opacity: 1;
+  }
+}
+
+.card:hover {
+  animation: blurIn 1s ease-out forwards;
+}
+
+
+.card img{
+    width: 300px;
+    height: 250px;
+    border-radius: 20px;
+}
+h3{
+    margin-top: 50px;
+}
+.card1{
+    width: 400px;
+    height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+align-items: center;
+}
+.card1 img{
+    width: 300px;
+    height: 250px;
+    border-radius: 20px;
+    border: 1px solid black;
+}
+.head p{
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+}
+.head h4{
+    text-align: center;
+}
+
+.card3 img{
+    width: 300px;
+    height: 250px;
+    border-radius: 20px;
+    border: 1px solid black;
+    bottom: 30px;
+    position: relative;
+}
+.card3 h4{
+    position: relative;
+    bottom: 30px;
+    text-align: center;
+}
+.container1{
+    display: flex;
+  gap: 130px;
+  margin-top: 50px;
+  margin-left: 60px;
+}
+.footer{
+    display: flex;
+  justify-content: center;
+    background-color:deeppink;
+    width:100%;
+    height: 400px;
+    gap: 90px;
+    padding: 20px;
+    
+}
+.world{
+  display: flex;
+  flex-direction: row;
+}
+.world img{
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+.icon-app img{
+  
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+
+}
+.follow .icon-app{
+  gap: 40px;
+  display: flex;
+}
+.logo2{
+  width: 100px;
+  height: 100px;
+  position: relative;
+  right: 300px;
+  margin-left: 100px;
+}
+.quick{
+  position: relative;
+  right: 100px;
+}
+.contact{
+  margin-left: 100px;
+}
+.footer p{
+  font-size: 18px;
+}
+.container a{
+  text-decoration: none;
+  color: black;
+}
+.login-btn {
+  background:#00FFF7;
+  color: black;
+ font-size: 20px;
+  padding: 10px 20px;
+  cursor: pointer;
+  width: 100px;
+}
+.login-btn:hover{
+  background-color: dodgerblue;
+  color: white;
+}
+.home-content {
+  padding: 40px;
+  text-align: center;
+}
+
+.login-container {
+  position: absolute;
+  top: 100px;
+  right: 20px;
+  z-index: 1000;
+  transition: transform 0.4s ease;
+}
+
+.login-container.hidden {
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.login-box {
+  display: flex;
+  width: 600px;
+  background: white;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  border-radius: 8px;
+  overflow: hidden;
+  height: 600px;
+}
+
+.image-side {
+  flex: 1;
+}
+
+.image-side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.form-side {
+  flex: 1;
+  padding: 20px;
+}
+
+.tab-header {
+  display: flex;
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.tab {
+  flex: 1;
+  background: none;
+  border: none;
+  font-size: 18px;
+  padding: 10px;
+  cursor: pointer;
+  position: relative;
+}
+
+.tab:hover {
+  color: red;
+}
+
+.underline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 50%;
+  height: 3px;
+  background: blue;
+  transition: left 0.3s ease;
+}
+
+.form-content .form {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-content .form.active {
+  display: flex;
+}
+
+input[type="text"],
+input[type="password"], 
+input[type="mail"],
+input[type="number"]
+{
+  padding: 10px;
+  width: 300px;
+  border: 1px solid black;
+  border-radius: 4px;
+  
+}
+
+.remember {
+  font-size: 14px;
+}
+
+button[type="submit"] {
+  padding: 10px;
+  background: blue;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 320px;
+  margin-top: 20px;
+  font-size: 20px;
+  /* margin-left: 30px; */
+}
+.social-login{
+  display: flex;
+  gap: 70px;
+  margin-top: 50px;
+  margin-left: 30px;
+}
+.social-login img{
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+.forgot{
+  font-size: 13px;
+  color: blue;
+  text-align: right;
+}
+.account{
+  font-size: 13px;
+  margin-top: 100px;
+  text-align: center;
+}
+.account ins {
+  color: blue;
+  
+}
+.hidden {
+  display: none;
+   opacity: 0;
+  transform: translateY(-20px);
+  transition: all 0.5s ease;
+
+}
+
+.visible {
+  display: block;
+
+  position: absolute;
+  background-color: #f9f9f9;
+  border: 1px solid #ccc;
+  /* transition: all 0.3s ease; */
+  /* width: 700px;
+  height: 300px; */
+  text-align: center;
+  top: 100px;
+  left: 0;
+  z-index: 2;
+  width: 600px;
+  height: 350px;
+  padding: 30px;
+  font-size: 25px;
+margin-left: 600px;
+transform: translateY(0);
+}
+.pricing-card{
+  width: 600px;
+  height: 600px;
+  background-color: white;
+}
+.pricing-card p a{
+  color: #007BFF;
+}
+    </style>
+</head>
+<body>
+     <nav class="navbar">
+  <div class="logo">
+    <img src="Screenshot 2025-08-12 184758.png" alt="Skillsphere Club Logo" />
+    
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-link active">HOME</a></li>
+    <li><a href="tournament.html" class="nav-link">TOURNAMENTS</a></li>
+    <li><a href="#" class="nav-link">PRICING</a></li>
+    <li><a href="about.html" class="nav-link">ABOUT US</a></li>
+  </ul>
+  <button class="login-btn">Login</button>
+</nav>
+<div id="pricing-content" class="hidden">
+  <div class="pring-card">
+  <h4><ins>CONTACT US</ins></h4>
+  <p>We Serve Tournaments, From Large To Small!</p>
+  <p>Contact Us Now For Pricing For Your Tournament</p>
+  <p><strong><a href="">Pricing@Skillsphereclub.Com</a></strong></p>
+</div>
+</div>
+<div class="head">
+    <p>SELECT YOUR SPORTS TOURNAMENT </p>
+    <h4>Browse Available Tournaments And Pick The One That Matches Your Interests Or Skills. </h4>
+</div>
+<h3>Solo Games:</h3>
+<div class="container">
+    <a href="chess.html">
+    <div class="card">
+        <h4>Chess</h4>
+        <img src="Vista de peças de xadrez com fundo dramático e místico _ imagem gerada com IA.jpeg" alt="chess">
+    </div></a>
+     <div class="card3">
+        <h4>Marathon</h4>
+        <img src="St_ Patrick_s Day is a running and riding holiday thanks to John and Carol O_Donnell.jpeg" alt="chess">
+    </div>
+     <div class="card1">
+        <h4>Athlete</h4>
+        <img src="download (9).jpeg" alt="chess">
+    </div>
+</div>
+<h3>Team Games:</h3>
+<div class="container1">
+    <div class="card3">
+        <h4>Cricket</h4>
+        <img src="Cricket - My very favorite sport.jpeg" alt="chess">
+    </div>
+     <div class="card3">
+        <h4>Vollyball</h4>
+        <img src="download (8).jpeg" alt="chess">
+    </div>
+     <div class="card1">
+        <h4>Football</h4>
+        <img src="Footballer Messi Misses Tax Fraud Trial Opening, Expected To Testify On Thursday.jpeg" alt="chess">
+    </div>
+</div>
+<div class="footer">
+    <div class="logo2">
+      <img src="logo2.png" alt="logo">
+    </div>
+    <div class="quick">
+      <h3><ins>QUICK ACCESS</ins></h3>
+      <P>HOME</P>
+      <P>TOURNAMENTS</P>
+      <P>PRICING</P>
+      <P>ABOUT US</P>
+    </div>
+    <div class="stay">
+      <h3><ins>STAY CONNECTED</ins></h3>
+      <p>TOURNAMENTS</p>
+      <p>SPORTS</p>
+      <p>PROFILE</p>
+    </div>
+    <div class="contact">
+    <h3><ins>CONTACT</ins></h3>
+      <div class="world">
+        <img src="worldicon.webp" alt="ICONS">
+        <p>123 Gaming Arena Blvd,City,State, <br>Zip Code,Country.</p>
+      </div>
+       <div class="world">
+        <img src="icons8-phone-50.png" alt="icons">
+        <p>123 Gaming Arena Blvd,City,State, <br>Zip Code,Country.</p>
+      </div>
+       <div class="world">
+        <img src="pngtree-e-mail.png" alt="icons">
+        <p>123 Gaming Arena Blvd,City,State, <br>Zip Code,Country.</p>
+      </div>
+      <div class="follow">
+        <p>Follow with Us</p>
+        <div class="icon-app">
+          <img src="google-logo-transparent-2.png" alt="google">
+          <img src="facebook.jpg" alt="face">
+          <img src="insta.png" alt="insta">
+          <img src="wh41whaf53a-whatsapp-logo-whatsapp-pluspng.png" alt="whatsapp">
+          <img src="linked.webp" alt="linked">
+        
+        </div>
+      </div>
+    </div>
+    </div>
+<div class="login-container hidden">
+    <div class="login-box">
+      <div class="image-side">
+        <img src="download (10).jpeg" alt="Runner" />
+      </div>
+      <div class="form-side">
+        <div class="tab-header">
+          <button class="tab active" data-tab="login">Login</button>
+          <button class="tab" data-tab="signup">Signup</button>
+          <div class="underline"></div>
+        </div>
+        <div class="form-content">
+          <form class="form login-form active">
+            <input type="text" placeholder="Enter Your Username/Email" disabled />
+            <input type="password" placeholder="Enter Your Password" disabled/>
+           
+            <label class="remember">
+              <input type="checkbox" /> Remember Me
+            </label>
+            <button type="submit">Login</button>
+            <label for="text" class="forgot">Forgot Password?</label>
+            
+             <div class="social-login">
+            <img src="google-logo-transparent-2.png" alt="google">
+            <img src="facebook.jpg" alt="fb">
+            <img src="linked.webp" alt="link">
+          </div>
+<label for="text" class="account">Need an Account?<ins>Signup</ins></label>
+          </form>
+          <form class="form signup-form">
+            <input type="text" placeholder="Enter Your Username" disabled />
+            <input type="number" placeholder="Enter Your Phone Number" disabled />
+            <input type="mail" placeholder="Enter Your Email" disabled />
+            <input type="password" placeholder="Enter Your Password" disabled />
+             <label class="remember">
+              <input type="checkbox" /> Remember Me
+            </label>
+            <button type="submit">Signup</button>
+             <label for="text" class="forgot">Forgot Password?</label>
+            
+             <div class="social-login">
+             <img src="google-logo-transparent-2.png" alt="google">
+            <img src="facebook.jpg" alt="fb">
+            <img src="linked.webp" alt="link">
+          </div>
+<label for="text" class="account">Need an Account?<ins>Signup</ins></label>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const links = document.querySelectorAll('.nav-link');
+
+  links.forEach(link => {
+    link.addEventListener('click', () => {
+      links.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    });
+  });
+});
+
+//  pricing
+const toggleBtn = document.getElementById("pricing-toggle");
+const pricingContent = document.getElementById("pricing-content");
+
+toggleBtn.addEventListener("click", function (e) {
+  e.preventDefault(); // Prevent page jump
+  pricingContent.classList.toggle("visible");
+  pricingContent.classList.toggle("hidden");
+});
+
+
+// script.js
+
+
+
+// script.js
+
+const loginBtn = document.querySelector('.login-btn');
+const loginContainer = document.querySelector('.login-container');
+const tabs = document.querySelectorAll('.tab');
+const forms = document.querySelectorAll('.form');
+const underline = document.querySelector('.underline');
+
+loginBtn.addEventListener('click', () => {
+  loginContainer.classList.toggle('hidden');
+});
+
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+
+    forms.forEach(f => f.classList.remove('active'));
+    document.querySelector(`.${tab.dataset.tab}-form`).classList.add('active');
+
+    underline.style.left = `${index * 50}%`;
+  });
+});
+
+    </script>
+</body>
+</html>
